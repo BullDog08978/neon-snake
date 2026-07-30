@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="霓虹貪食蛇 Neon Snake——立體水管風格、三種難度與限時特殊物品的瀏覽器街機遊戲。"
+    />
+    <meta name="theme-color" content="#07120f" />
+    <title>霓虹貪食蛇 Neon Snake</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="返回霓虹貪食蛇首頁">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>
+            <strong>霓虹貪食蛇</strong>
+            <small>NEON SNAKE</small>
+          </span>
+        </a>
+        <div class="header-actions">
+          <button class="icon-button" id="helpButton" type="button" aria-label="查看遊玩方式">
+            <span aria-hidden="true">?</span>
+            <em>玩法</em>
+          </button>
+          <button class="icon-button" id="soundButton" type="button" aria-label="關閉音效">
+            <span id="soundIcon" aria-hidden="true">◖</span>
+            <em id="soundLabel">音效</em>
+          </button>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="game-column" aria-label="遊戲區">
+          <div class="hud">
+            <div class="hud-item score-item">
+              <span>本局分數</span>
+              <strong id="scoreValue">0</strong>
+            </div>
+            <div class="hud-item">
+              <span>最高紀錄</span>
+              <strong id="bestValue">0</strong>
+            </div>
+            <div class="hud-item difficulty-hud">
+              <span>目前難度</span>
+              <strong id="difficultyValue">經典</strong>
+            </div>
+            <div class="hud-item invincible-hud" id="invincibleHud" hidden>
+              <span>無敵能量</span>
+              <strong id="invincibleValue">10.0</strong>
+            </div>
+          </div>
+
+          <div class="board-frame">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+            <canvas
+              id="gameCanvas"
+              width="900"
+              height="900"
+              tabindex="0"
+              aria-label="30 乘 30 格霓虹貪食蛇遊戲棋盤"
+            ></canvas>
+
+            <div class="screen-panel menu-panel" id="menuPanel">
+              <div class="eyebrow">ARCADE SYSTEM // READY</div>
+              <h1>霓虹貪食蛇</h1>
+              <p class="english-title">NEON SNAKE</p>
+              <p class="menu-copy">穿梭霓虹棋盤，追逐高分。<br />選擇節奏，準備啟動。</p>
+
+              <fieldset class="difficulty-picker">
+                <legend>選擇難度</legend>
+                <button type="button" data-difficulty="casual">
+                  <span>休閒</span><small>慢速 · 220ms</small>
+                </button>
+                <button type="button" data-difficulty="classic">
+                  <span>經典</span><small>中速 · 140ms</small>
+                </button>
+                <button type="button" data-difficulty="thrill">
+                  <span>刺激</span><small>高速 · 85ms</small>
+                </button>
+              </fieldset>
+
+              <button class="primary-button" id="startButton" type="button">
+                <span>開始遊戲</span><b aria-hidden="true">→</b>
+              </button>
+              <p class="keyboard-hint"><kbd>方向鍵</kbd> 控制移動 · <kbd>空白鍵</kbd> 暫停</p>
+            </div>
+
+            <div class="screen-panel compact-panel" id="messagePanel" hidden>
+              <div class="countdown-number" id="countdownValue">3</div>
+              <h2 id="messageTitle">準備好了嗎？</h2>
+              <p id="messageText">方向鍵控制移動</p>
+              <div class="message-actions" id="messageActions"></div>
+            </div>
+
+            <div class="pause-chip" id="pauseChip" hidden>
+              <span class="pause-bars" aria-hidden="true"></span>
+              <span>遊戲已暫停</span>
+            </div>
+          </div>
+
+          <div class="mobile-controls" aria-label="觸控方向控制">
+            <button class="pause-control" id="mobilePause" type="button" aria-label="暫停或繼續遊戲">
+              Ⅱ
+            </button>
+            <div class="dpad">
+              <button data-direction="up" type="button" aria-label="向上">▲</button>
+              <button data-direction="left" type="button" aria-label="向左">◀</button>
+              <button data-direction="down" type="button" aria-label="向下">▼</button>
+              <button data-direction="right" type="button" aria-label="向右">▶</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <section class="side-card scanner-card">
+            <div class="card-heading">
+              <span>物品掃描器</span>
+              <i>LIVE</i>
+            </div>
+            <div class="item-list">
+              <article>
+                <div class="item-visual apple red-apple" aria-hidden="true">
+                  <span class="stem"></span><span class="leaf"></span>
+                </div>
+                <div><strong>紅色蘋果</strong><p>+5 分 · 成長 1 格</p></div>
+                <small>常駐</small>
+              </article>
+              <article>
+                <div class="item-visual apple purple-apple" aria-hidden="true">
+                  <span class="stem"></span><span class="leaf"></span>
+                </div>
+                <div><strong>紫色蘋果</strong><p>−5 分 · 縮短 1 格</p></div>
+                <small>10 秒</small>
+              </article>
+              <article>
+                <div class="item-visual apple gold-apple" aria-hidden="true">
+                  <span class="stem"></span><span class="leaf"></span>
+                </div>
+                <div><strong>金色蘋果</strong><p>+25 分 · 成長 5 格</p></div>
+                <small>5 秒</small>
+              </article>
+              <article>
+                <div class="item-visual star-visual" aria-hidden="true">★</div>
+                <div><strong>金色星星</strong><p>10 秒無敵 · 穿牆</p></div>
+                <small>5 秒</small>
+              </article>
+            </div>
+          </section>
+
+          <section class="side-card status-card">
+            <div class="card-heading"><span>系統狀態</span><i class="online">ONLINE</i></div>
+            <dl>
+              <div><dt>棋盤規格</dt><dd>30 × 30</dd></div>
+              <div><dt>遊戲模式</dt><dd>無限模式</dd></div>
+              <div><dt>本機紀錄</dt><dd id="storageStatus">已啟用</dd></div>
+            </dl>
+          </section>
+
+          <section class="tip-card">
+            <span aria-hidden="true">✦</span>
+            <p><strong>小提示</strong>金色星星能讓你穿越牆壁與自己的身體，但光芒消失後要小心！</p>
+          </section>
+        </aside>
+      </main>
+
+      <footer>
+        <span>NEON GRID v1.0</span>
+        <span class="footer-light"><i></i> SYSTEM ONLINE</span>
+        <span>在你的瀏覽器中保存紀錄</span>
+      </footer>
+    </div>
+
+    <dialog id="helpDialog">
+      <div class="dialog-header">
+        <div><small>PLAYER MANUAL</small><h2>如何遊玩</h2></div>
+        <button id="closeHelp" type="button" aria-label="關閉說明">×</button>
+      </div>
+      <div class="help-grid">
+        <section>
+          <span class="step-number">01</span>
+          <h3>控制方向</h3>
+          <p>電腦使用方向鍵；手機可在棋盤滑動或使用下方方向按鈕。蛇不能直接掉頭。</p>
+        </section>
+        <section>
+          <span class="step-number">02</span>
+          <h3>收集物品</h3>
+          <p>紅蘋果穩定加分。紫蘋果會扣分縮短；金蘋果大幅加分；星星提供無敵狀態。</p>
+        </section>
+        <section>
+          <span class="step-number">03</span>
+          <h3>活得更久</h3>
+          <p>一般狀態撞牆或撞到自己就會結束。特殊物品最後兩秒會閃爍，注意倒數環。</p>
+        </section>
+        <section>
+          <span class="step-number">04</span>
+          <h3>隨時暫停</h3>
+          <p>按空白鍵或暫停按鈕。切換分頁時也會自動暫停，所有倒數同步凍結。</p>
+        </section>
+      </div>
+      <button class="primary-button dialog-button" id="gotItButton" type="button">我知道了</button>
+    </dialog>
+
+    <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
